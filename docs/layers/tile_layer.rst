@@ -55,7 +55,10 @@ These layers can then be passed in an array to ``Map(layers)``:
 Attributes and methods
 ----------------------
 
-Note that if you want to display a high resolution layer with a quite large zoom, you have to set ``max_zoom`` and ``max_native_zoom`` with equal value.
+Set ``max_native_zoom`` to the highest level the tile source provides and
+``max_zoom`` to the highest level at which to display the layer. For example,
+a basemap with ``max_native_zoom=5`` and ``max_zoom=10`` displays its level-5
+tiles at levels 6 through 10 by scaling them.
 
 .. autoclass:: ipyleaflet.leaflet.TileLayer
    :members:

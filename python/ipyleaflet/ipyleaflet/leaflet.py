@@ -108,6 +108,10 @@ def basemap_to_tiles(basemap, day=yesterday, **kwargs):
     else:
         raise ValueError("Invalid basemap type")
 
+    for option in ("min_native_zoom", "max_native_zoom"):
+        if option in basemap:
+            kwargs.setdefault(option, basemap[option])
+
     return TileLayer(
         url=url,
         max_zoom=basemap.get("max_zoom", 18),

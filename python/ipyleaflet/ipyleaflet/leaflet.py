@@ -99,7 +99,8 @@ def basemap_to_tiles(basemap, day=yesterday, **kwargs):
         If relevant for the chosen basemap, you can specify the day for
         the tiles in the "%Y-%m-%d" format. Defaults to yesterday's date.
     kwargs: key-word arguments
-        Extra key-word arguments to pass to the TileLayer constructor.
+        Extra key-word arguments to pass to the TileLayer constructor. These
+        override values supplied by the basemap.
     """
     if isinstance(basemap, xyzservices.lib.TileProvider):
         url = basemap.build_url(time=day, scale_factor="{r}")
@@ -108,15 +109,16 @@ def basemap_to_tiles(basemap, day=yesterday, **kwargs):
     else:
         raise ValueError("Invalid basemap type")
 
-    return TileLayer(
-        url=url,
-        max_zoom=basemap.get("max_zoom", 18),
-        min_zoom=basemap.get("min_zoom", 1),
-        attribution=basemap.get("html_attribution", "")
+    options = {
+        "url": url,
+        "max_zoom": basemap.get("max_zoom", 18),
+        "min_zoom": basemap.get("min_zoom", 1),
+        "attribution": basemap.get("html_attribution", "")
         or basemap.get("attribution", ""),
-        name=basemap.get("name", ""),
+        "name": basemap.get("name", ""),
         **kwargs,
-    )
+    }
+    return TileLayer(**options)
 
 
 def wait_for_change(widget, value):

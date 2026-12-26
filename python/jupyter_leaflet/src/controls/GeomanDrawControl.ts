@@ -459,6 +459,11 @@ export class LeafletGeomanDrawControlView extends LeafletControlView {
     // We add event listeners here, since these need to be added on a
     // per-layer basis.
     this.feature_group.eachLayer((layer) => {
+      layer.on('pm:update', (e) => {
+        var eventLayer = e.layer;
+        this.event_to_json('pm:update', eventLayer);
+        this.layers_to_data();
+      });
       layer.on('pm:vertexadded', (e: { layer: L.Layer }) => {
         var eventLayer = e.layer;
         this.event_to_json('pm:vertexadded', eventLayer);
